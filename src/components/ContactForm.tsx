@@ -40,7 +40,13 @@ turnstileRef.current,
 sitekey: '0x4AAAAAAENkKUBk2o4xhcg5',
 callback: (token: string) => {
 setCaptchaToken(token);
-}
+},
+  "expired-callback": () => {
+    setCaptchaToken('');
+  },
+  "error-callback": () => {
+    setCaptchaToken('');
+  }
 }
 );
 }
@@ -59,6 +65,7 @@ widgetId.current = null;
 }, []);
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    console.log("captchaToken:", captchaToken);
 if (!captchaToken) {
   setStatus({
     submitted: false,
@@ -110,6 +117,11 @@ if (!captchaToken) {
         trainingType: '',
         message: ''
       });
+      setCaptchaToken('');
+
+      if (widgetId.current !== null) {
+        (window as any).turnstile.reset(widgetId.current);
+      }
     } catch (error) {
       console.error("Error processing email: ", error);
       setStatus({
