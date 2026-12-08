@@ -28,7 +28,7 @@ const ContactForm: React.FC = () => {
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<any>(null);
   useEffect(() => {
-const renderWidget = () => {
+const interval = setInterval(() => {
 if (
 turnstileRef.current &&
 (window as any).turnstile &&
@@ -39,6 +39,7 @@ turnstileRef.current,
 {
 sitekey: '0x4AAAAAAENkKUBk2o4xhcg5',
 callback: (token: string) => {
+  console.log('Turnstile token received');
 setCaptchaToken(token);
 },
   "expired-callback": () => {
@@ -49,11 +50,13 @@ setCaptchaToken(token);
   }
 }
 );
+
+  clearInterval(interval);
 }
-};
-renderWidget();
+}, 100);
 
 return () => {
+  clearInterval(interval);
 if (
 widgetId.current !== null &&
 (window as any).turnstile
